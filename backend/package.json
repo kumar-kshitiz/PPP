@@ -1,9 +1,11 @@
 {
   "name": "your-project",
   "type": "module",
-  "main": "src/server.ts",
+  "main": "dist/server.js",
   "scripts": {
-    "dev": "nodemon"
+    "dev": "nodemon",
+    "build": "tsc",
+    "start": "node dist/server.js"
   },
   "version": "1.0.0",
   "author": "",
