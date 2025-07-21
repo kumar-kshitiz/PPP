@@ -5,7 +5,7 @@ const axios = require('axios');
 const app = express();
 
 app.use(cors({
-    origin: ["http://localhost:8080"],
+    origin: ["https://ppp-eta-six.vercel.app"],
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true
 }));
