@@ -85,7 +85,7 @@ const Index = () => {
     
     // Simulate API call
     try{
-      const probability = await axios.post('http://localhost:3000/predict',studentData,
+      const probability = await axios.post('https://ppp-4.onrender.com/predict',studentData,
         {withCredentials:true}
       );
       const placement_percent = probability.data.placement_precent;
