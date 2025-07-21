@@ -1,8 +1,8 @@
-import express, {Application} from 'express';
-import cors from 'cors';
-import axios from 'axios';
+const express = require('express');
+const cors = require('cors');
+const axios = require('axios');
 
-const app: Application = express();
+const app = express();
 
 app.use(cors({
     origin: ["http://localhost:8080"],
@@ -10,28 +10,27 @@ app.use(cors({
     credentials: true
 }));
 
-app.use(express.json()); 
+app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
     res.json({ message: "Working" });
 });
 
-app.post('/predict',async (req,res)=> {
+app.post('/predict', async (req, res) => {
     const data = req.body;
     console.log(data);
-    try{
-        const pythonResponse = await axios.post('http://127.0.0.1:5000/predict',data);
-        // console.log(pythonResponse);
+    try {
+        const pythonResponse = await axios.post('http://127.0.0.1:5000/predict', data);
         const prediction = pythonResponse.data;
         console.log(prediction);
         res.json(prediction);
-
-    }catch(e){
-        console.log("Python API call failed: ",e);
+    } catch (e) {
+        console.log("Python API call failed: ", e);
+        res.status(500).json({ error: "Python API call failed" });
     }
 });
-  
+
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
-}); 
+});
